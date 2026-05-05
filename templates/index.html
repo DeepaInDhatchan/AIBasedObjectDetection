@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOLOv8 Object Detection</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            width: 100%;
+            background: linear-gradient(90deg, #0f172a, #1e293b);
+            padding: 20px 40px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .topbar p {
+            margin: 5px 0 0;
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        .main-container {
+            width: 95%;
+            margin: 40px auto;
+        }
+
+        .card-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #0f172a;
+        }
+
+        .upload-box {
+            border: 2px dashed #94a3b8;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            background: #f8fafc;
+            transition: 0.3s ease;
+        }
+
+        .upload-box:hover {
+            background: #eef2ff;
+            border-color: #3b82f6;
+        }
+
+        .form-control {
+            margin-top: 20px;
+        }
+
+        .btn-upload {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #2563eb, #1d4ed8);
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-upload:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .result-box {
+            width: 100%;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .result-box img,
+        .result-box video {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .placeholder-text {
+            color: #64748b;
+            font-size: 18px;
+        }
+
+        @media(max-width: 992px) {
+            .topbar {
+                text-align: center;
+            }
+
+            .main-container {
+                width: 100%;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Header -->
+    <div class="topbar">
+        <h1>YOLOv8 Object Detection System</h1>
+        <p>Upload an image or video and view real-time object detection results</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+
+        <div class="row g-4">
+
+            <!-- Upload Section -->
+            <div class="col-lg-4">
+                <div class="card-box">
+
+                    <h2 class="section-title">Upload Content</h2>
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        <div class="upload-box">
+                            <h4>Select Image or Video</h4>
+                            <p class="text-muted mt-2">
+                                Supported formats: JPG, PNG, MP4
+                            </p>
+
+                            <input type="file" name="file" class="form-control" required>
+
+                            <button type="submit" class="btn-upload">
+                                Upload & Detect
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="col-lg-8">
+                <div class="card-box">
+
+                    <h2 class="section-title">Detection Results</h2>
+
+                    <div class="result-box">
+
+                        <!-- IMAGE RESULT -->
+                        {% if media_type == 'image' %}
+
+                        <img
+                            src="{{ url_for('display_image', predict_folder=predict_folder, filename=filename) }}">
+
+                        <!-- VIDEO RESULT -->
+                        {% elif media_type == 'video' %}
+
+                        <img src="{{ url_for('video_stream') }}">
+
+                        <!-- DEFAULT PLACEHOLDER -->
+                        {% else %}
+
+                        <div class="placeholder-text">
+                            Detection output will appear here.
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
